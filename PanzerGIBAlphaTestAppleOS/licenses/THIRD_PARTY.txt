@@ -1,9 +1,0 @@
-PanzerGIB uses the following third-party software and fonts.
-
-SDL2              zlib licence            licenses/SDL2.txt
-ENet              MIT licence             licenses/ENet.txt
-KaTeX fonts       SIL Open Font Licence   licenses/Fonts-OFL.txt
-  (KaTeX_Fraktur-Bold and KaTeX_Main-Bold, rendered into data/fonts/fraktur.png)
-glad              generated OpenGL loader (public domain / CC0)
-stb_image         by Sean Barrett (public domain)
-font8x8           by Daniel Hepper (public domain)
