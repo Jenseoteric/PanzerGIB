@@ -20,6 +20,10 @@
 		<data>
 		TQp8Djl6uZgXn12c+ruf1gD0L2I=
 		</data>
+		<key>Resources/data/maps/Map3.map</key>
+		<data>
+		JGQLBJBTcYYlzTujkoWWCNzXt/c=
+		</data>
 		<key>Resources/data/sounds/blast.mp3</key>
 		<data>
 		DqtgN69YPP/U8xlTlGnww78wJWQ=
@@ -62,7 +66,7 @@
 		</data>
 		<key>Resources/data/tuning.cfg</key>
 		<data>
-		5fTzeoBUmQ0B05a55XcE72hVs6M=
+		V+kotYW+qrtmar02mQHQVgoWyOY=
 		</data>
 	</dict>
 	<key>files2</key>
@@ -93,6 +97,13 @@
 			<key>hash2</key>
 			<data>
 			LjJckWfZI3iI4csH7uNWfCryCmn7zoLZMtolOUDtdOA=
+			</data>
+		</dict>
+		<key>Resources/data/maps/Map3.map</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			C5RWa/qny2zHBSAwRZUH4U29qcejHYabBLwBXf/NMSs=
 			</data>
 		</dict>
 		<key>Resources/data/sounds/blast.mp3</key>
@@ -169,7 +180,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			I0D5QK0nJ6ntDfHxy89pzuL4kwP8lnUx2DOOMTRLYCI=
+			l2o9UGWt4+idnP15IOn+KfIIDLDzIcluY4JDC/0hHR4=
 			</data>
 		</dict>
 	</dict>

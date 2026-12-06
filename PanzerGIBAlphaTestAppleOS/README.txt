@@ -49,7 +49,13 @@ speed and jump again: bunny-hopping. There is no top speed.
 Other tricks: bank shells off walls around corners. Look straight down and
 blast to fly (two blasts in a row go higher).
 
-Scoring: +1 per kill, -1 for killing yourself.
+Scoring: +1 per kill, -1 for killing yourself. Kills with a shell that
+bounced two or three times show up in purple.
+
+Your tank picture: Settings -> Tank picture -> Choose... and pick a PNG or
+JPG (up to 650 KB). The line below says whether it was accepted, and if
+not, why. Everyone in the server sees it on your tank's hull and turret;
+nobody keeps a copy after you leave. Remove takes it off.
 
 
 Playing together (Mac and Windows mixed is fine)
@@ -65,10 +71,18 @@ Host:  Host Server -> name it -> Create. Pick the map and time limit, then
 Join:  Join Server -> type the join code, or click the game if it is listed
        under "Games on your network".
 
-The game asks your router to open its port automatically while you host
-(UPnP; the port is closed again when you stop). If the lobby says the router
-did not answer, switch UPnP on in your router's settings, or let someone
-else host.
+Over the internet (two codes, nothing to install):
+  1. The host sends the Internet code. The joiner types it in.
+  2. The joiner's screen shows an ANSWER CODE: they Copy it and send it
+     back to the host (keep that window open).
+  3. The host pastes it under "Answer code" in the lobby and clicks Let in.
+     Both games then "punch" through their routers and the joiner arrives,
+     usually within a few seconds.
+If the host's router already forwards the port, step 2-3 are not needed:
+the joiner gets straight in.
+
+This works with most home routers. It does not work on some mobile
+networks and with a few routers; then use Tailscale (below).
 
 The first time you host, macOS may ask whether PanzerGIB may accept
 incoming network connections, and whether it may find devices on your
@@ -83,8 +97,8 @@ home routers do not loop it back); it works for people elsewhere.
 
 If the internet code does not work: Tailscale
 ---------------------------------------------
-Some routers refuse or ignore the automatic port opening, and then joiners
-get "No answer from the server". Tailscale (free, for Windows and Mac)
+If "Let in" says "No answer from them" after a minute, the routers do not
+allow hole punching. Tailscale (free, for Windows and Mac)
 links your computers directly, so the routers no longer matter:
 
 1. Everyone installs Tailscale from tailscale.com/download and signs in.
