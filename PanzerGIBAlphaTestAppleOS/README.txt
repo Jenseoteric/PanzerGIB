@@ -71,10 +71,29 @@ did not answer, switch UPnP on in your router's settings, or let someone
 else host.
 
 The first time you host, macOS may ask whether PanzerGIB may accept
-incoming network connections: click Allow.
+incoming network connections, and whether it may find devices on your
+local network: click Allow both times. If you clicked Don't Allow, turn
+PanzerGIB on in System Settings -> Privacy & Security -> Local Network
+(without it the game cannot reach your router: "No answer from the
+router").
 
 Note: the host cannot test the internet code from their own house (most
 home routers do not loop it back); it works for people elsewhere.
+
+
+If the internet code does not work: Tailscale
+---------------------------------------------
+Some routers refuse or ignore the automatic port opening, and then joiners
+get "No answer from the server". Tailscale (free, for Windows and Mac)
+links your computers directly, so the routers no longer matter:
+
+1. Everyone installs Tailscale from tailscale.com/download and signs in.
+2. The host invites the others to their tailnet: in the Tailscale admin
+   page (login.tailscale.com) -> Users -> Invite users (or Share a single
+   machine). Each player accepts the invite.
+3. Start the game after Tailscale shows "Connected". The host's lobby now
+   shows a third code, "Tailscale": send that one. Joiners type it into
+   Join Server as usual.
 
 
 Reporting problems
