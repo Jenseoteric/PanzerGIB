@@ -8,6 +8,7 @@
 # tex: plain floor wall metal hazard grate (omit = floor on top faces, wall elsewhere)
 
 name    "Map1"
+textures simple   # flat placeholder textures (playtest-2); the original is maps/archive/Map1.map
 sky     0.55 0.65 0.80
 fog     40 120
 sun     -0.4 -0.3 -0.85   1.0 0.95 0.85

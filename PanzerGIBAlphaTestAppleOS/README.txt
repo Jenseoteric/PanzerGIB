@@ -37,6 +37,7 @@ Controls (all keys can be changed in Settings)
                  front of the barrel; never hurts anyone
   Space          jump
   Tab            scoreboard
+  Left Shift     zoom (hold)
   Esc            pause menu (the match keeps running)
 
 The round compass at the bottom of the screen shows where your hull points
@@ -53,7 +54,7 @@ Scoring: +1 per kill, -1 for killing yourself. Kills with a shell that
 bounced two or three times show up in purple.
 
 Your tank picture: Settings -> Tank picture -> Choose... and pick a PNG or
-JPG (up to 650 KB). The line below says whether it was accepted, and if
+JPG (up to 1 MB). The line below says whether it was accepted, and if
 not, why. Everyone in the server sees it on your tank's hull and turret;
 nobody keeps a copy after you leave. Remove takes it off.
 

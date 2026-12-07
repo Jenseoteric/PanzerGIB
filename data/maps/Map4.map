@@ -1,0 +1,161 @@
+# Map4 — city blocks. 208 x 128 m, 24 m walls. The largest map.
+# Same format as Map1.map (see the comments there). Symmetric under a half
+# turn about the centre, so both ends play the same; every line below comes
+# in pairs (the second is the first turned half a turn).
+#
+# West to east: spawn yard, two columns of city blocks split by a cross
+# street, the central square (raised plaza + obelisk), then the same again.
+# A 16 m avenue runs down the middle and an 8 m alley crosses each row of
+# blocks. Buildings climb in steps for blast-jumping: 3-4 m decks and low
+# roofs, 6-8 m roofs (ramps reach some), then 12-14 m towers with hazard-
+# striped tops that you can only blast up to from a neighbouring roof.
+# Walls are 24 m so a blast from the highest roof cannot leave the arena.
+
+name    "Map4"
+textures simple
+sky_video  frag   # after a kill by a shell that bounced 3 times, the sky plays data/frag.mp4 (if it is there)
+sky     0.70 0.73 0.77
+fog     70 240
+sun     -0.40 0.30 -0.80   1.0 0.94 0.84
+
+# Street level, 208 x 128 (asphalt)
+box  -104 -64 -3   104  64  0     0.40 0.40 0.42  floor
+
+# Perimeter walls, 24 m
+box  -105 -65 -3   105 -64 24     0.50 0.50 0.52
+box  -105  64 -3   105  65 24     0.50 0.50 0.52
+box  -105 -64 -3  -104  64 24     0.50 0.50 0.52
+box   104 -64 -3   105  64 24     0.50 0.50 0.52
+
+# Spawn yards (west x -104..-88, east mirrored): low cover and angled walls.
+box    -102   -20    0    -98   -16  2.5   0.62 0.61 0.58
+box      98    16    0    102    20  2.5   0.62 0.61 0.58
+box     -95     6    0    -93    14  1.6   0.62 0.61 0.58
+box      93   -14    0     95    -6  1.6   0.62 0.61 0.58
+prism   -96   -40    0    45  8 1.5 2.2   0.62 0.61 0.58
+prism    96    40    0    45  8 1.5 2.2   0.62 0.61 0.58
+
+# Parking deck (block A north-inner): 24 x 16 deck at 4 m on pillars (tanks fit
+# underneath), a ramp up from the yard, and parapets for cover.
+box     -86    14  3.4    -62    30    4   0.38 0.40 0.44  metal
+box      62   -30  3.4     86   -14    4   0.38 0.40 0.44  metal
+ramp    -98    20    0    -86    26    4  +x  0.62 0.60 0.58  grate
+ramp     86   -26    0     98   -20    4  -x  0.62 0.60 0.58  grate
+box     -86    14    0    -85    15  3.4   0.38 0.40 0.44  metal
+box      85   -15    0     86   -14  3.4   0.38 0.40 0.44  metal
+box     -63    14    0    -62    15  3.4   0.38 0.40 0.44  metal
+box      62   -15    0     63   -14  3.4   0.38 0.40 0.44  metal
+box     -86    29    0    -85    30  3.4   0.38 0.40 0.44  metal
+box      85   -30    0     86   -29  3.4   0.38 0.40 0.44  metal
+box     -63    29    0    -62    30  3.4   0.38 0.40 0.44  metal
+box      62   -30    0     63   -29  3.4   0.38 0.40 0.44  metal
+box     -75    21    0    -74    23  3.4   0.38 0.40 0.44  metal
+box      74   -23    0     75   -21  3.4   0.38 0.40 0.44  metal
+box     -86    29    4    -66    30  5.2   0.62 0.61 0.58
+box      66   -30    4     86   -29  5.2   0.62 0.61 0.58
+box     -80    14    4    -62    15  5.2   0.62 0.61 0.58
+box      62   -15    4     80   -14  5.2   0.62 0.61 0.58
+
+# Tower (block A north-outer): 12 m with a hazard top, and a 6 m annex as the
+# stepping stone (deck -> annex -> tower by blast-jumping).
+box     -84    46    0    -70    60 11.4   0.52 0.55 0.60
+box      70   -60    0     84   -46 11.4   0.52 0.55 0.60
+box     -84    46 11.4    -70    60   12   0.95 0.90 0.80  hazard
+box      70   -60 11.4     84   -46   12   0.95 0.90 0.80  hazard
+box     -70    44    0    -62    62    6   0.62 0.61 0.58
+box      62   -62    0     70   -44    6   0.62 0.61 0.58
+
+# Shops (block A south-inner): 5 m and 3 m.
+box     -86   -30    0    -74   -14    5   0.58 0.43 0.37
+box      74    14    0     86    30    5   0.58 0.43 0.37
+box     -70   -30    0    -62   -22    3   0.72 0.68 0.60
+box      62    22    0     70    30    3   0.72 0.68 0.60
+
+# Apartments (block A south-outer): U-shaped 8 m block round a courtyard open
+# to the alley. Blast-jump only.
+box     -86   -62    0    -62   -56    8   0.58 0.43 0.37
+box      62    56    0     86    62    8   0.58 0.43 0.37
+box     -86   -56    0    -80   -42    8   0.58 0.43 0.37
+box      80    42    0     86    56    8   0.58 0.43 0.37
+box     -68   -56    0    -62   -42    8   0.58 0.43 0.37
+box      62    42    0     68    56    8   0.58 0.43 0.37
+
+# Cross street: a ramp up to the 7 m roofs of block B, and crates.
+ramp    -58    24    0    -46    30    7  +x  0.62 0.60 0.58  grate
+ramp     46   -30    0     58   -24    7  -x  0.62 0.60 0.58  grate
+box     -56   -36    0    -52   -32  2.5   0.72 0.68 0.60
+box      52    32    0     56    36  2.5   0.72 0.68 0.60
+
+# Offices (block B north-inner): two 7 m buildings joined by a skybridge at
+# 6.4-7 m (tanks drive underneath, between the buildings).
+box     -46    12    0    -36    30    7   0.72 0.68 0.60
+box      36   -30    0     46   -12    7   0.72 0.68 0.60
+box     -30    12    0    -22    30    7   0.72 0.68 0.60
+box      22   -30    0     30   -12    7   0.72 0.68 0.60
+box     -36    19  6.4    -30    23    7   0.38 0.40 0.44  metal
+box      30   -23  6.4     36   -19    7   0.38 0.40 0.44  metal
+
+# Tower (block B north-outer): 14 m with a hazard top (blast up from the 7 m
+# roofs), and a 3 m wall along the alley.
+box     -42    48    0    -28    62 13.4   0.52 0.55 0.60
+box      28   -62    0     42   -48 13.4   0.52 0.55 0.60
+box     -42    48 13.4    -28    62   14   0.95 0.90 0.80  hazard
+box      28   -62 13.4     42   -48   14   0.95 0.90 0.80  hazard
+box     -46    41    0    -24    43    3   0.62 0.61 0.58
+box      24   -43    0     46   -41    3   0.62 0.61 0.58
+
+# Market (block B south-inner): stalls, a kiosk and an angled wall for bank shots.
+box     -44   -28    0    -40   -24  2.5   0.72 0.68 0.60
+box      40    24    0     44    28  2.5   0.72 0.68 0.60
+box     -34   -20    0    -30   -16  2.5   0.72 0.68 0.60
+box      30    16    0     34    20  2.5   0.72 0.68 0.60
+box     -28   -30    0    -22   -24    4   0.62 0.61 0.58
+box      22    24    0     28    30    4   0.62 0.61 0.58
+prism   -40   -14    0    30  8 1.5 2.2   0.62 0.61 0.58
+prism    40    14    0    30  8 1.5 2.2   0.62 0.61 0.58
+
+# Warehouses (block B south-outer): two 6 m buildings with a 4 m ramp between
+# them and a landing at the top, so both roofs can be driven onto.
+box     -46   -62    0    -36   -42    6   0.58 0.43 0.37
+box      36    42    0     46    62    6   0.58 0.43 0.37
+box     -32   -62    0    -22   -46    6   0.58 0.43 0.37
+box      22    46    0     32    62    6   0.58 0.43 0.37
+box     -36   -62    0    -32   -56    6   0.58 0.43 0.37
+box      32    56    0     36    62    6   0.58 0.43 0.37
+ramp    -36   -56    0    -32   -44    6  -y  0.62 0.60 0.58  grate
+ramp     32    44    0     36    56    6  +y  0.62 0.60 0.58  grate
+
+# Avenue cover: a wrecked bus and a low barrier.
+box     -80    -4    0    -72    -1  2.6   0.38 0.40 0.44  metal
+box      72     1    0     80     4  2.6   0.38 0.40 0.44  metal
+box     -44     3    0    -38     4  1.6   0.62 0.61 0.58
+box      38    -4    0     44    -3  1.6   0.62 0.61 0.58
+
+# Central square: a raised plaza (3 m) with ramps from the avenue, and an
+# obelisk that blocks the long sightline down the avenue.
+box   -10 -10    0     10   10    3   0.62 0.61 0.58
+box    -2  -2    3      2    2   16   0.52 0.55 0.60
+ramp    -20    -4    0    -10     4    3  +x  0.62 0.60 0.58  grate
+ramp     10    -4    0     20     4    3  -x  0.62 0.60 0.58  grate
+
+# Halls (10 m) north-west and south-east of the plaza, low fountain walls, and
+# blast-jump perches (tops at 8 m) beside the halls.
+box     -16    30    0     -4    50   10   0.72 0.68 0.60
+box       4   -50    0     16   -30   10   0.72 0.68 0.60
+box       2    20    0      8    26  1.2   0.62 0.61 0.58
+box      -8   -26    0     -2   -20  1.2   0.62 0.61 0.58
+box       4    34  7.4     12    42    8   0.95 0.90 0.80  hazard
+box     -12   -42  7.4     -4   -34    8   0.95 0.90 0.80  hazard
+
+# Spawns: 10, symmetric under a half turn (yards, deck, courtyard, cross street, alley).
+# Yaws from tankgib_tests --suggest-yaws Map4 (no visible spawn straight ahead).
+spawn   -98     0   0      0
+spawn    98     0   0    180
+spawn   -74    22   4    -17
+spawn    74   -22   4    163
+spawn   -74   -50   0     90
+spawn    74    50   0    -90
+spawn   -54   -20   0     20
+spawn    54    20   0   -160
+spawn   -34    36   0    -47
+spawn    34   -36   0    133

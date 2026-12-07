@@ -8,6 +8,7 @@
 # north and south of the centre.
 
 name    "Map3"
+textures simple   # flat placeholder textures (playtest-2); the original is maps/archive/Map3.map
 sky     0.66 0.71 0.76
 fog     55 175
 sun     -0.35 0.45 -0.8   1.0 0.92 0.80

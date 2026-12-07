@@ -2,6 +2,7 @@
 # Same format as Map1.map (see the comments there).
 
 name    "Map2"
+textures simple   # flat placeholder textures (playtest-2); the original is maps/archive/Map2.map
 sky     0.78 0.67 0.60
 fog     30 115
 sun     0.45 0.35 -0.75   1.0 0.86 0.70

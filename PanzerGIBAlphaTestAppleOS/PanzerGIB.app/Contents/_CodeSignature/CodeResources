@@ -14,15 +14,19 @@
 		</data>
 		<key>Resources/data/maps/Map1.map</key>
 		<data>
-		9dAtpQ3m4u2oL/3MSwc819bAM94=
+		IfKpcoo11xRLITk/mPHee65FN48=
 		</data>
 		<key>Resources/data/maps/Map2.map</key>
 		<data>
-		TQp8Djl6uZgXn12c+ruf1gD0L2I=
+		8uZf1iH+RsN2xwmHHNNJTW6Al2M=
 		</data>
 		<key>Resources/data/maps/Map3.map</key>
 		<data>
-		JGQLBJBTcYYlzTujkoWWCNzXt/c=
+		mSRKrmT/zbry4SJRAPD1HbPA0sI=
+		</data>
+		<key>Resources/data/maps/Map4.map</key>
+		<data>
+		OOdaAAaK8ofmWZCtCiY+W8tFLIc=
 		</data>
 		<key>Resources/data/sounds/blast.mp3</key>
 		<data>
@@ -66,7 +70,7 @@
 		</data>
 		<key>Resources/data/tuning.cfg</key>
 		<data>
-		V+kotYW+qrtmar02mQHQVgoWyOY=
+		d9OGhkWwkYw4vFAce54ISU5Irak=
 		</data>
 	</dict>
 	<key>files2</key>
@@ -89,21 +93,28 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			103zyxvfys8dAKe3X7jgTw81dnZBwx2lUr/Yqu8Y6yg=
+			7IdP15JCjFYB2QXzsxLGTCUqo3pvrMhX0gz5x2PuvkU=
 			</data>
 		</dict>
 		<key>Resources/data/maps/Map2.map</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			LjJckWfZI3iI4csH7uNWfCryCmn7zoLZMtolOUDtdOA=
+			kfbTF4Co5zo1RT4jbRfEL2pfukbVxRCRpscIhxhnL7U=
 			</data>
 		</dict>
 		<key>Resources/data/maps/Map3.map</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			C5RWa/qny2zHBSAwRZUH4U29qcejHYabBLwBXf/NMSs=
+			9UADIVtKZt4h3Rnp8weB16geVth+6EHa4oBtr0lN2uE=
+			</data>
+		</dict>
+		<key>Resources/data/maps/Map4.map</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			xMBujvLUeIg9RtzX/v/HKOjnOnye0qde6sfTG/xm8K4=
 			</data>
 		</dict>
 		<key>Resources/data/sounds/blast.mp3</key>
@@ -180,7 +191,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			l2o9UGWt4+idnP15IOn+KfIIDLDzIcluY4JDC/0hHR4=
+			3YneL8uFkj2k1FFVRF0KeYwWuMcnCBeBGKs7UUUYPes=
 			</data>
 		</dict>
 	</dict>
