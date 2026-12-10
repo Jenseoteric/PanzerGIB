@@ -82,6 +82,15 @@ points where you look. If two tanks run each other through at the same
 moment, the faster one survives. The blast (right mouse) still works:
 use it to launch yourself at someone.
 
+Elimination (the fourth mode): rounds, and nobody respawns. The last
+tank standing wins the round and gets a point. After a second of
+scores, the next round starts on a random different map: everyone waits,
+frozen, for "1.. GO!", then it is on. The match time is for the whole
+match; the highest score at the end wins.
+
+If you drop out of a match (lost connection, crash), join the same
+server again before the match ends: you get your score back.
+
 Map5 is an island in the sea: driving into the water sinks your tank.
 The steep ramp along the north shore is a surf ramp - you slide along it
 instead of driving up it.
