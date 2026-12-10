@@ -1,0 +1,136 @@
+# Map6 — "Foundry": a showcase of the level elements and atmosphere lines
+# (docs/07_MAPS_AND_LEVEL_ELEMENTS.md explains every line; this map uses them all).
+#
+#   - a lava pit in the middle (killzone) under a cloud of orange smoke (fogvolume)
+#   - jump pads that throw you across the pit and down from the platforms
+#   - boost strips along the north and south edges
+#   - two teleport booths in opposite corners
+#   - a hall with a slatted roof: the low sun shines through the gaps (sunshafts)
+#   - ground fog, flickering torches, lamps, steam vents, embers, dust, fireflies
+#
+# Format (1 unit = 1 m, Z up):
+#   box   minx miny minz  maxx maxy maxz  r g b [tex]
+#   ramp  minx miny minz  maxx maxy maxz  dir(+x|-x|+y|-y)  r g b [tex]   (rises towards dir)
+#   prism x y z  yaw  sizex sizey sizez  r g b [tex]     (x y = centre, z = bottom)
+#   spawn x y z  yaw
+# tex: plain floor wall metal hazard grate (omit = floor on top faces, wall elsewhere)
+
+name     "Map6"
+textures simple
+sky_video  frag   # after a kill by a shell that bounced 3 times, the sky plays data/frag.mp4 (if it is there)
+sky      0.70 0.55 0.45          # dusk
+fog      45 170
+sun      -0.70 -0.35 -0.45   1.0 0.80 0.60   # low and warm: long shadows, light shafts
+
+# ---- atmosphere ----------------------------------------------------------
+heightfog 0.03  0  0.3   0.72 0.62 0.54       # thin ground fog, thinning upwards from z = 0
+sunshafts 0.7                                  # visible shafts where the sun gets through
+sundisc   1
+fogvolume  -9  -9 -4    9  9  6    0.07   0.60 0.38 0.25   0.8   # smoke over the lava
+fogvolume -48 -24  0  -28 24  8    0.02   0.80 0.75 0.65   0.4   # dusty air in the hall
+
+# ---- floor, with a hole for the lava pit -----------------------------------
+box   -48 -48 -5    48  -8  0     0.42 0.40 0.38  floor
+box   -48   8 -5    48  48  0     0.42 0.40 0.38  floor
+box   -48  -8 -5    -8   8  0     0.42 0.40 0.38  floor
+box     8  -8 -5    48   8  0     0.42 0.40 0.38  floor
+box    -8  -8 -6     8   8 -4     0.30 0.22 0.18  hazard   # pit bottom
+
+# The lava: a tank touching this box is destroyed. Its top face (z = -2.5) is
+# drawn as glowing lava; embers rise off it and it lights its surroundings.
+killzone  -8 -8 -4    8 8 -2.5   lava
+
+# ---- perimeter walls, 10 m -------------------------------------------------
+box   -49 -49  0    49 -48 10     0.50 0.46 0.42
+box   -49  48  0    49  49 10     0.50 0.46 0.42
+box   -49 -48  0   -48  48 10     0.50 0.46 0.42
+box    48 -48  0    49  48 10     0.50 0.46 0.42
+
+# ---- obelisks round the pit (long shadows through the smoke) ----------------
+box    11.25  11.25 0    12.75  12.75 9   0.36 0.33 0.30  metal
+box   -12.75 -12.75 0   -11.25 -11.25 9   0.36 0.33 0.30  metal
+box    11.25 -12.75 0    12.75 -11.25 9   0.36 0.33 0.30  metal
+box   -12.75  11.25 0   -11.25  12.75 9   0.36 0.33 0.30  metal
+
+# ---- the hall (west): pillars and a slatted roof ----------------------------
+box   -28.6   5.4 0   -27.4   6.6 8   0.55 0.50 0.44
+box   -28.6  -6.6 0   -27.4  -5.4 8   0.55 0.50 0.44
+box   -28.6  17.4 0   -27.4  18.6 8   0.55 0.50 0.44
+box   -28.6 -18.6 0   -27.4 -17.4 8   0.55 0.50 0.44
+box   -28.6  23.4 0   -27.4  24.6 8   0.55 0.50 0.44
+box   -28.6 -24.6 0   -27.4 -23.4 8   0.55 0.50 0.44
+# roof slats (2.5 m wide, 1.5 m gaps)
+box   -48 -24.0 8   -28 -21.5 8.6   0.48 0.44 0.40  metal
+box   -48 -20.0 8   -28 -17.5 8.6   0.48 0.44 0.40  metal
+box   -48 -16.0 8   -28 -13.5 8.6   0.48 0.44 0.40  metal
+box   -48 -12.0 8   -28  -9.5 8.6   0.48 0.44 0.40  metal
+box   -48  -8.0 8   -28  -5.5 8.6   0.48 0.44 0.40  metal
+box   -48  -4.0 8   -28  -1.5 8.6   0.48 0.44 0.40  metal
+box   -48   0.0 8   -28   2.5 8.6   0.48 0.44 0.40  metal
+box   -48   4.0 8   -28   6.5 8.6   0.48 0.44 0.40  metal
+box   -48   8.0 8   -28  10.5 8.6   0.48 0.44 0.40  metal
+box   -48  12.0 8   -28  14.5 8.6   0.48 0.44 0.40  metal
+box   -48  16.0 8   -28  18.5 8.6   0.48 0.44 0.40  metal
+box   -48  20.0 8   -28  22.5 8.6   0.48 0.44 0.40  metal
+box   -48  23.5 8   -28  24.6 8.6   0.48 0.44 0.40  metal
+# torches on the pillars (flicker 0.6)
+light  -27   6.9 5    9   1.7 1.0 0.45   0.6
+light  -27  -6.9 5    9   1.7 1.0 0.45   0.6
+light  -27  18.9 5    9   1.7 1.0 0.45   0.6
+light  -27 -18.9 5    9   1.7 1.0 0.45   0.6
+emitter dust  -38 0 1   8          # motes drifting in the sunbeams
+
+# ---- raised platforms (east) with ramps and lamps ---------------------------
+box    28  14 0    44  28 4     0.52 0.49 0.45
+box    28 -28 0    44 -14 4     0.52 0.49 0.45
+ramp   20  18 0    28  24 4  +x  0.56 0.53 0.48  grate
+ramp   20 -24 0    28 -18 4  +x  0.56 0.53 0.48  grate
+box    35.7  16.7 4   36.3  17.3 7.5   0.30 0.30 0.32  metal   # lamp posts
+box    35.7 -17.3 4   36.3 -16.7 7.5   0.30 0.30 0.32  metal
+light  36  17 7.8   12   0.9 1.0 1.4
+light  36 -17 7.8   12   0.9 1.0 1.4
+
+# ---- jump pads: x y z radius  target x y z  arc ------------------------------
+jumppad  -18   0 0   2    36  21 4   7     # over the lava (and the obelisk) to the north platform
+jumppad   18   0 0   2   -38   0 0   4     # into the hall (under the roof)
+jumppad   40  24 4   2   -20  36 0   5     # off the platforms, back into the fight
+jumppad   40 -24 4   2   -20 -36 0   5   1.0 0.55 0.25   # (an orange one)
+
+# ---- boost strips: box  yaw  speed ------------------------------------------
+boost   -24  32 0    20  40 1.5    0   24
+boost   -20 -40 0    24 -32 1.5  180   24
+
+# ---- teleport booths in opposite corners: box  exit x y z  exit yaw ----------
+teleport  -46  40 0   -40  46 4    38 -38 0   135
+teleport   40 -46 0    46 -40 4   -38  38 0   -45
+box   -46.6  39.4 0   -46.0  40.0 5     0.30 0.28 0.34  metal   # NW booth frame
+box   -40.0  39.4 0   -39.4  40.0 5     0.30 0.28 0.34  metal
+box   -46.6  46.0 0   -46.0  46.6 5     0.30 0.28 0.34  metal
+box   -40.0  46.0 0   -39.4  46.6 5     0.30 0.28 0.34  metal
+box   -46.6  39.4 5   -39.4  46.6 5.5   0.30 0.28 0.34  metal
+box    46.0 -40.0 0    46.6 -39.4 5     0.30 0.28 0.34  metal   # SE booth frame
+box    39.4 -40.0 0    40.0 -39.4 5     0.30 0.28 0.34  metal
+box    46.0 -46.6 0    46.6 -46.0 5     0.30 0.28 0.34  metal
+box    39.4 -46.6 0    40.0 -46.0 5     0.30 0.28 0.34  metal
+box    39.4 -46.6 5    46.6 -39.4 5.5   0.30 0.28 0.34  metal
+
+# ---- particles ---------------------------------------------------------------
+emitter smoke      0  0 -2.5   4
+emitter embers    -4  3 -2.5   6
+emitter embers     4 -3 -2.5   6
+emitter steam     47  8  0.2   12    # vents on the east wall
+emitter steam     47 -8  0.2   12
+emitter fireflies -36 -38 0.5  3     # the quiet south-west corner
+emitter sparks    47.5 32 6    15    # a broken cable on the north-east wall...
+light   47 32 6   6   1.4 1.4 2.0  0.9   # ...and its flickering light
+
+# ---- spawns: 8, facing roughly towards the centre ---------------------------
+# (yaws from `tankgib_tests --suggest-yaws Map6`: no spawn looks straight at another)
+spawn  -14  28 0   -28
+spawn   14 -28 0   152
+spawn  -14 -28 0   122
+spawn   14  28 0   -58
+spawn  -22  12 0    -8
+spawn   22 -12 0   172
+spawn   16  10 0  -168
+spawn  -16 -10 0    12

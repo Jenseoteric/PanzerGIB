@@ -1,0 +1,266 @@
+# Map5 - the island. 240 x 148 m (about 30% more ground than Map4), in a sea that
+# sinks any tank that touches it. Made by scripts/make_map5.py (edit that, then run it).
+# Same format as Map1.map (see the comments there). Symmetric under a half turn about
+# the centre: lines come in pairs (the second is the first turned half a turn).
+#
+# Tunnels under the streets come up by ramps, a surf ramp runs along each shore, a
+# halfpipe and funboxes make a skate park, and the city blocks follow Map4.
+
+name    "Map5"
+textures simple
+sky_video  frag   # after a kill by a shell that bounced 3 times, the sky plays data/frag.mp4 (if it is there)
+sky     0.56 0.79 0.98
+fog     110 520
+sun     -0.45 0.30 -0.80   1.0 0.95 0.84
+water   -9   0.11 0.45 0.91   # the sea: touch it and you sink (bright cartoon-ocean blue)
+
+# Island: a 14 m deep base (its sides are the cliffs into the sea) and the street level
+# above it, cut open where the tunnels run (the tunnel floor is the base, at -5 m).
+box       -120    -74    -14      120     74     -5   0.55 0.53 0.48
+box       -120    -74     -5      120    -64      0   0.55 0.53 0.48
+box       -120     64     -5      120     74      0   0.55 0.53 0.48
+box       -120    -64     -5      -56     64      0   0.55 0.53 0.48
+box        -46    -64     -5       46     -5      0   0.55 0.53 0.48
+box        -46      5     -5       46     64      0   0.55 0.53 0.48
+box         56    -64     -5      120     64      0   0.55 0.53 0.48
+
+# Tunnels. North-south tunnel in each half: a ramp down at each end, a roof (4 m of
+# headroom), and open to the sky where the west-east tunnel joins it.
+ramp       -56     52     -5      -46     64      0  +y  0.62 0.60 0.58  grate
+ramp        46    -64     -5       56    -52      0  -y  0.62 0.60 0.58  grate
+ramp       -56    -64     -5      -46    -52      0  -y  0.62 0.60 0.58  grate
+ramp        46     52     -5       56     64      0  +y  0.62 0.60 0.58  grate
+box        -56      6     -1      -46     52      0   0.34 0.35 0.38  metal
+box         46    -52     -1       56     -6      0   0.34 0.35 0.38  metal
+box        -56    -52     -1      -46     -6      0   0.34 0.35 0.38  metal
+box         46      6     -1       56     52      0   0.34 0.35 0.38  metal
+
+# West-east tunnel under the avenue: roofed except for the pit in the centre of the map.
+box        -46     -5     -1       -8      5      0   0.34 0.35 0.38  metal
+box          8     -5     -1       46      5      0   0.34 0.35 0.38  metal
+
+# Kerb round the island's edge, open at the pier and the slipway.
+box       -120   73.2      0      -36     74    0.8   0.80 0.78 0.72
+box         36    -74      0      120  -73.2    0.8   0.80 0.78 0.72
+box        -28   73.2      0      120     74    0.8   0.80 0.78 0.72
+box       -120    -74      0       28  -73.2    0.8   0.80 0.78 0.72
+box       -120  -73.2      0   -119.2     -3    0.8   0.80 0.78 0.72
+box      119.2      3      0      120   73.2    0.8   0.80 0.78 0.72
+box       -120      3      0   -119.2   73.2    0.8   0.80 0.78 0.72
+box      119.2  -73.2      0      120     -3    0.8   0.80 0.78 0.72
+
+# Pier into the sea off the west spawn yard (on posts), and a slipway down into the
+# water on the north shore: drive down it and you sink.
+box       -142     -3   -0.6     -120      3      0   0.76 0.58 0.36  plain
+box        120     -3   -0.6      142      3      0   0.76 0.58 0.36  plain
+box       -141     -3    -10     -140     -2   -0.6   0.38 0.40 0.44
+box        140      2    -10      141      3   -0.6   0.38 0.40 0.44
+box       -141      2    -10     -140      3   -0.6   0.38 0.40 0.44
+box        140     -3    -10      141     -2   -0.6   0.38 0.40 0.44
+box       -131     -3    -10     -130     -2   -0.6   0.38 0.40 0.44
+box        130      2    -10      131      3   -0.6   0.38 0.40 0.44
+box       -131      2    -10     -130      3   -0.6   0.38 0.40 0.44
+box        130     -3    -10      131     -2   -0.6   0.38 0.40 0.44
+ramp       -36     74    -12      -28     90      0  -y  0.66 0.65 0.61  floor
+ramp        28    -90    -12       36    -74      0  +y  0.66 0.65 0.61  floor
+
+# West spawn yard (x -120..-100): low cover and an angled wall.
+box       -114    -20      0     -110    -16    2.5   0.66 0.65 0.61
+box        110     16      0      114     20    2.5   0.66 0.65 0.61
+box       -107      8      0     -105     16    1.6   0.66 0.65 0.61
+box        105    -16      0      107     -8    1.6   0.66 0.65 0.61
+prism     -108    -36      0    45  8 1.5 2.2   0.66 0.65 0.61
+prism      108     36      0   225  8 1.5 2.2   0.66 0.65 0.61
+
+# Surf: a launch ramp (23 deg) up to an 11 m platform in the north-west corner, then a
+# 53 deg A-frame along the shore, ridge 8 m. Too steep to drive on: you slide, and
+# steering into it in the air keeps your speed (Source-style surfing).
+ramp      -116     30      0     -108     56     11  +y  0.62 0.60 0.58  grate
+ramp       108    -56      0      116    -30     11  -y  0.62 0.60 0.58  grate
+box       -116     56      0     -104     72     11   0.52 0.56 0.62
+box        104    -72      0      116    -56     11   0.52 0.56 0.62
+box       -116     71     11     -104     72     12   0.95 0.90 0.80  hazard
+box        104    -72     11      116    -71     12   0.95 0.90 0.80  hazard
+ramp      -104     60      0      -60     66      8  +y  0.28 0.62 0.72  plain
+ramp        60    -66      0      104    -60      8  -y  0.28 0.62 0.72  plain
+ramp      -104     66      0      -60     72      8  -y  0.28 0.62 0.72  plain
+ramp        60    -72      0      104    -66      8  +y  0.28 0.62 0.72  plain
+
+# Skate park: a halfpipe (south-west), 7.4 m quarter pipes facing each other across an
+# 18 m flat, with decks on top.
+ramp       -99    -70      0      -96    -54    0.6  -x  0.76 0.58 0.36  plain
+ramp        96     54      0       99     70    0.6  +x  0.76 0.58 0.36  plain
+box     -101.4    -70      0      -99    -54    0.6   0.76 0.58 0.36  plain
+box         99     54      0    101.4     70    0.6   0.76 0.58 0.36  plain
+ramp    -101.4    -70    0.6      -99    -54    1.8  -x  0.76 0.58 0.36  plain
+ramp        99     54    0.6    101.4     70    1.8  +x  0.76 0.58 0.36  plain
+box       -103    -70      0   -101.4    -54    1.8   0.76 0.58 0.36  plain
+box      101.4     54      0      103     70    1.8   0.76 0.58 0.36  plain
+ramp      -103    -70    1.8   -101.4    -54    3.4  -x  0.76 0.58 0.36  plain
+ramp     101.4     54    1.8      103     70    3.4  +x  0.76 0.58 0.36  plain
+box       -104    -70      0     -103    -54    3.4   0.76 0.58 0.36  plain
+box        103     54      0      104     70    3.4   0.76 0.58 0.36  plain
+ramp      -104    -70    3.4     -103    -54    5.4  -x  0.76 0.58 0.36  plain
+ramp       103     54    3.4      104     70    5.4  +x  0.76 0.58 0.36  plain
+box     -104.5    -70      0     -104    -54    5.4   0.76 0.58 0.36  plain
+box        104     54      0    104.5     70    5.4   0.76 0.58 0.36  plain
+ramp    -104.5    -70    5.4     -104    -54    7.4  -x  0.76 0.58 0.36  plain
+ramp       104     54    5.4    104.5     70    7.4  +x  0.76 0.58 0.36  plain
+box       -108    -70      0   -104.5    -54    7.4   0.76 0.58 0.36  plain
+box      104.5     54      0      108     70    7.4   0.76 0.58 0.36  plain
+ramp       -78    -70      0      -75    -54    0.6  +x  0.76 0.58 0.36  plain
+ramp        75     54      0       78     70    0.6  -x  0.76 0.58 0.36  plain
+box        -75    -70      0    -72.6    -54    0.6   0.76 0.58 0.36  plain
+box       72.6     54      0       75     70    0.6   0.76 0.58 0.36  plain
+ramp       -75    -70    0.6    -72.6    -54    1.8  +x  0.76 0.58 0.36  plain
+ramp      72.6     54    0.6       75     70    1.8  -x  0.76 0.58 0.36  plain
+box      -72.6    -70      0      -71    -54    1.8   0.76 0.58 0.36  plain
+box         71     54      0     72.6     70    1.8   0.76 0.58 0.36  plain
+ramp     -72.6    -70    1.8      -71    -54    3.4  +x  0.76 0.58 0.36  plain
+ramp        71     54    1.8     72.6     70    3.4  -x  0.76 0.58 0.36  plain
+box        -71    -70      0      -70    -54    3.4   0.76 0.58 0.36  plain
+box         70     54      0       71     70    3.4   0.76 0.58 0.36  plain
+ramp       -71    -70    3.4      -70    -54    5.4  +x  0.76 0.58 0.36  plain
+ramp        70     54    3.4       71     70    5.4  -x  0.76 0.58 0.36  plain
+box        -70    -70      0    -69.5    -54    5.4   0.76 0.58 0.36  plain
+box       69.5     54      0       70     70    5.4   0.76 0.58 0.36  plain
+ramp       -70    -70    5.4    -69.5    -54    7.4  +x  0.76 0.58 0.36  plain
+ramp      69.5     54    5.4       70     70    7.4  -x  0.76 0.58 0.36  plain
+box      -69.5    -70      0      -66    -54    7.4   0.76 0.58 0.36  plain
+box         66     54      0     69.5     70    7.4   0.76 0.58 0.36  plain
+
+# Parking deck: 22 x 16 at 4 m on pillars (drive underneath), a ramp up from the north,
+# parapets.
+box        -94     14    3.4      -72     30      4   0.38 0.40 0.44  metal
+box         72    -30    3.4       94    -14      4   0.38 0.40 0.44  metal
+ramp       -90     30      0      -84     42      4  -y  0.62 0.60 0.58  grate
+ramp        84    -42      0       90    -30      4  +y  0.62 0.60 0.58  grate
+box        -94     14      0      -93     15    3.4   0.38 0.40 0.44  metal
+box         93    -15      0       94    -14    3.4   0.38 0.40 0.44  metal
+box        -73     14      0      -72     15    3.4   0.38 0.40 0.44  metal
+box         72    -15      0       73    -14    3.4   0.38 0.40 0.44  metal
+box        -94     29      0      -93     30    3.4   0.38 0.40 0.44  metal
+box         93    -30      0       94    -29    3.4   0.38 0.40 0.44  metal
+box        -73     29      0      -72     30    3.4   0.38 0.40 0.44  metal
+box         72    -30      0       73    -29    3.4   0.38 0.40 0.44  metal
+box        -83     21      0      -82     23    3.4   0.38 0.40 0.44  metal
+box         82    -23      0       83    -21    3.4   0.38 0.40 0.44  metal
+box        -94     14      4      -76     15    5.2   0.66 0.65 0.61
+box         76    -15      4       94    -14    5.2   0.66 0.65 0.61
+box      -72.8     14      4      -72     26    5.2   0.66 0.65 0.61
+box         72    -26      4     72.8    -14    5.2   0.66 0.65 0.61
+
+# Tower (12 m, hazard top) with a 6 m annex as the stepping stone, and shops.
+box        -92    -44      0      -80    -32   11.4   0.52 0.56 0.62
+box         80     32      0       92     44   11.4   0.52 0.56 0.62
+box        -92    -44   11.4      -80    -32     12   0.95 0.90 0.80  hazard
+box         80     32   11.4       92     44     12   0.95 0.90 0.80  hazard
+box        -80    -44      0      -74    -28      6   0.66 0.65 0.61
+box         74     28      0       80     44      6   0.66 0.65 0.61
+box        -70    -22      0      -62    -12      4   0.62 0.45 0.37
+box         62     12      0       70     22      4   0.62 0.45 0.37
+box        -94    -10      0      -84     -4      3   0.78 0.74 0.64
+box         84      4      0       94     10      3   0.78 0.74 0.64
+
+# Offices: two 7 m buildings joined by a skybridge (drive under it), a ramp up to the
+# roofs from the north, and a tower with a hazard top behind.
+box        -40     16      0      -30     34      7   0.78 0.74 0.64
+box         30    -34      0       40    -16      7   0.78 0.74 0.64
+box        -24     16      0      -14     34      7   0.78 0.74 0.64
+box         14    -34      0       24    -16      7   0.78 0.74 0.64
+box        -30     23    6.4      -24     27      7   0.38 0.40 0.44  metal
+box         24    -27    6.4       30    -23      7   0.38 0.40 0.44  metal
+ramp       -40     34      0      -34     46      7  -y  0.62 0.60 0.58  grate
+ramp        34    -46      0       40    -34      7  +y  0.62 0.60 0.58  grate
+box        -26     48      0      -14     60   13.4   0.52 0.56 0.62
+box         14    -60      0       26    -48   13.4   0.52 0.56 0.62
+box        -26     48   13.4      -14     60     14   0.95 0.90 0.80  hazard
+box         14    -60   13.4       26    -48     14   0.95 0.90 0.80  hazard
+
+# Warehouses (6 m) with a ramp between them up to both roofs; market stalls and an
+# angled wall for bank shots.
+box        -42    -46      0      -32    -26      6   0.62 0.45 0.37
+box         32     26      0       42     46      6   0.62 0.45 0.37
+box        -26    -46      0      -16    -30      6   0.62 0.45 0.37
+box         16     30      0       26     46      6   0.62 0.45 0.37
+box        -32    -46      0      -26    -40      6   0.62 0.45 0.37
+box         26     40      0       32     46      6   0.62 0.45 0.37
+ramp       -32    -40      0      -26    -28      6  -y  0.62 0.60 0.58  grate
+ramp        26     28      0       32     40      6  +y  0.62 0.60 0.58  grate
+box        -38    -18      0      -34    -14    2.5   0.78 0.74 0.64
+box         34     14      0       38     18    2.5   0.78 0.74 0.64
+box        -22    -20      0      -18    -16    2.5   0.78 0.74 0.64
+box         18     16      0       22     20    2.5   0.78 0.74 0.64
+prism      -28    -10      0    30  8 1.5 2.2   0.66 0.65 0.61
+prism       28     10      0   210  8 1.5 2.2   0.66 0.65 0.61
+
+# Funbox on the avenue (over the tunnel roof): kicker up, 4 m deck at 1.5 m, kicker down.
+ramp       -42     -3      0      -38      3    1.5  +x  0.76 0.58 0.36  plain
+ramp        38     -3      0       42      3    1.5  -x  0.76 0.58 0.36  plain
+box        -38     -3      0      -34      3    1.5   0.76 0.58 0.36  plain
+box         34     -3      0       38      3    1.5   0.76 0.58 0.36  plain
+ramp       -34     -3      0      -30      3    1.5  -x  0.76 0.58 0.36  plain
+ramp        30     -3      0       34      3    1.5  +x  0.76 0.58 0.36  plain
+
+# Centre: the pit down into the west-east tunnel, a raised plaza (2.5 m) north of it
+# with ramps and an obelisk (and its copy south).
+box        -14      8      0       14     18    2.5   0.66 0.65 0.61
+box        -14    -18      0       14     -8    2.5   0.66 0.65 0.61
+ramp       -22      8      0      -14     18    2.5  +x  0.62 0.60 0.58  grate
+ramp        14    -18      0       22     -8    2.5  -x  0.62 0.60 0.58  grate
+ramp        14      8      0       22     18    2.5  -x  0.62 0.60 0.58  grate
+ramp       -22    -18      0      -14     -8    2.5  +x  0.62 0.60 0.58  grate
+box       -1.5   11.5    2.5      1.5   14.5     16   0.52 0.56 0.62
+box       -1.5  -14.5    2.5      1.5  -11.5     16   0.52 0.56 0.62
+
+# Lighthouse on an islet out in the sea, north-west (2 m above the water; a long
+# blast-jump from the platform).
+box       -150     52    -14     -136     64     -7   0.55 0.53 0.48
+box        136    -64    -14      150    -52     -7   0.55 0.53 0.48
+box       -146     55     -7     -140     61     10   0.94 0.94 0.92  plain
+box        140    -61     -7      146    -55     10   0.94 0.94 0.92  plain
+box       -146     55     10     -140     61     13   0.82 0.20 0.16  plain
+box        140    -61     10      146    -55     13   0.82 0.20 0.16  plain
+box       -147     54     13     -139     62   13.6   0.38 0.40 0.44  metal
+box        139    -62     13      147    -54   13.6   0.38 0.40 0.44  metal
+box       -145     56   13.6     -141     60     16   0.95 0.90 0.80  hazard
+box        141    -60   13.6      145    -56     16   0.95 0.90 0.80  hazard
+
+# Atmosphere (visual only): sea mist, light shafts, lit and hazy tunnels.
+heightfog 0.01  -9  0.25   0.85 0.90 0.95   # a sea mist, gone by the island's height
+sunshafts 0.4
+fogvolume  -56 -52 -5   -46 52 -1   0.015   0.55 0.58 0.62   0.5   # haze in the tunnels
+fogvolume   46 -52 -5    56 52 -1   0.015   0.55 0.58 0.62   0.5
+fogvolume  -46  -5 -5    46  5 -1   0.015   0.55 0.58 0.62   0.5
+emitter steam  -51 0 -5  6    # where the tunnels meet (open to the sky)
+emitter steam   51 0 -5  6
+light     -51     14  -1.6  12   1.80 1.20 0.55
+light      51    -14  -1.6  12   1.80 1.20 0.55
+light     -51     30  -1.6  12   1.80 1.20 0.55   0.5
+light      51    -30  -1.6  12   1.80 1.20 0.55   0.5
+light     -51     44  -1.6  12   1.80 1.20 0.55
+light      51    -44  -1.6  12   1.80 1.20 0.55
+light     -51    -14  -1.6  12   1.80 1.20 0.55
+light      51     14  -1.6  12   1.80 1.20 0.55
+light     -51    -30  -1.6  12   1.80 1.20 0.55
+light      51     30  -1.6  12   1.80 1.20 0.55
+light     -51    -44  -1.6  12   1.80 1.20 0.55
+light      51     44  -1.6  12   1.80 1.20 0.55
+light     -20      0  -1.6  12   1.80 1.20 0.55
+light      20      0  -1.6  12   1.80 1.20 0.55
+light     -34      0  -1.6  12   1.80 1.20 0.55
+light      34      0  -1.6  12   1.80 1.20 0.55
+
+# Spawns: 12, symmetric under a half turn.
+spawn     -110      0     0    -20
+spawn      110      0     0    160
+spawn      -82     22     4      5
+spawn       82    -22     4   -175
+spawn      -87    -62     0     23
+spawn       87     62     0   -157
+spawn      -51    -30    -5     90
+spawn       51     30    -5    -90
+spawn      -10     40     0    -65
+spawn       10    -40     0    115
+spawn       -8     13   2.5    -79
+spawn        8    -13   2.5    101

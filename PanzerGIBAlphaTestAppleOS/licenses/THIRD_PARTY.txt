@@ -2,6 +2,8 @@ PanzerGIB uses the following third-party software and fonts.
 
 SDL2              zlib licence            licenses/SDL2.txt
 ENet              MIT licence             licenses/ENet.txt
+Rust core library MIT licence             licenses/Rust-MIT.txt
+  (compiled into the game with PanzerGIB's own Rust code; MIT or Apache 2.0)
 KaTeX fonts       SIL Open Font Licence   licenses/Fonts-OFL.txt
   (KaTeX_Fraktur-Bold and KaTeX_Main-Bold, rendered into data/fonts/fraktur.png)
 glad              generated OpenGL loader (public domain / CC0)
